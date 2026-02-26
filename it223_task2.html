@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+    img {
+
+        width: 50%;
+        height: 50%;    
+    }
+    
+    </style>
+</head>
+<body>
+
+
+<h1>Members:
+    <br> 
+    Jandy Kyle Fuerzas
+    <br>
+    Vince Nixon Estrera
+</h1>
+<hr>
+
+
+
+
+<center>
+
+<h1>View 1</h1>
+
+<img src=" view1.png" alt="">    
+<img src=" view1_code.png" alt="">
+<br>
+
+<P>SQL CODE:
+    <br>
+
+    select `hr1`.`employees`.`employee_id` AS `employee_id`,`hr1`.`employees`.`first_name` AS `first_name`,`hr1`.`employees`.`last_name` AS `last_name` from `hr1`.`employees` where `hr1`.`employees`.`job_id` = 'IT_PROG'</P>
+
+    <br>
+    <hr>
+    <br>
+
+
+<h1> Emp_View</h1>
+
+<img src=" emp_view.png" alt="">
+<img src=" emp_view_code.png" alt="">
+<br>
+SQL CODE: 
+<br>
+
+select `e`.`employee_id` AS `employee_id`,concat(`e`.`first_name`,' ',`e`.`last_name`) AS `name`,`d`.`department_name` AS `department_name` from (`hr1`.`employees` `e` join `hr1`.`departments` `d` on(`e`.`department_id` = `d`.`department_id`))
+
+<br>
+<hr>
+<br>
+
+<h1>Emp_view_jobs</h1>
+<img src=" emp_view_jobs.png" alt="">
+<img src=" emp_view_jobs_code.png" alt="">
+<br>
+
+SQL CODE: 
+<br>
+
+select `e`.`employee_id` AS `employee_id`,concat(`e`.`first_name`,' ',`e`.`last_name`) AS `name`,`j`.`job_title` AS `job_title` from (`hr1`.`employees` `e` join `hr1`.`jobs` `j` on(`j`.`job_id` = `e`.`job_id`))
+
+
+<br>
+<hr>
+<br>
+<h1>View_Address</h1>
+<img src=" view_address.png" alt="">
+<img src=" view_address_code.png" alt="">
+<br>
+
+SQL CODE: 
+<br>
+select concat(`l`.`street_address`,' ',`l`.`postal_code`,' ',`l`.`city`,' ',`l`.`state_province`,' ') AS `address`,`c`.`country_name` AS `country_name`,`r`.`region_name` AS `region_name` from ((`hr1`.`locations` `l` join `hr1`.`countries` `c` on(`l`.`country_id` = `c`.`country_id`)) join `hr1`.`regions` `r` on(`r`.`region_id` = `c`.`region_id`))
+
+
+</center>
+
+
+
+
+
+
+
+
+
+
+    
+</body>
+</html>
